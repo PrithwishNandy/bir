@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Portrait Effect</title>
+
+<style>
+    body {
+        background-color: #111;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: monospace;
+        overflow: hidden;
+    }
+
+    .portrait-container {
+        width: 500px;
+        height: 750px;
+
+        /* 🔥 More detail */
+        font-size: 7px;
+        font-weight: bold;
+        line-height: 7px;
+        text-align: justify;
+        word-break: break-all;
+        overflow: hidden;
+
+        /* 🎨 Image */
+        background-image: url('image copy.png'); /* Make sure image name is correct */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        /* ✨ Magic effect */
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+
+        /* 💡 Make picture more visible */
+        filter: brightness(150%) contrast(115%) saturate(110%);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="portrait-container" id="canvas"></div>
+
+<script>
+    const container = document.getElementById('canvas');
+
+    // 🔥 Simple pattern works best for clarity
+    const text = "010101 ";
+
+    let content = "";
+
+    // More text = more sharp portrait
+    for(let i = 0; i < 15000; i++) {
+        content += text;
+    }
+
+    container.innerHTML = content;
+</script>
+
+</body>
+</html>
